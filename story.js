@@ -374,11 +374,11 @@
   }
   motion.addEventListener('click',()=>{
     paused=!paused;
-    if (!paused && stage.classList.contains('still')) {
+    if (paused || stage.classList.contains('still')) {
       stage.classList.remove('still');
-      // The chapter changed while paused. Continue from its settled pose.
+      // Settle entrances before pausing so no text or parts freeze mid-fade.
       stage.getAnimations({subtree:true}).forEach(animation=>{
-        if (animation.effect.getTiming().iterations === 1) animation.finish();
+        if (animation.effect.getTiming().iterations === 1 && animation.playbackRate) animation.finish();
       });
     }
     playback();

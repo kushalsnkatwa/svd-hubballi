@@ -6,7 +6,15 @@ function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 }
-toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+toggle.addEventListener('click', () => {
+  const open = !menu.classList.contains('open');
+  setMenu(open);
+  if (open) links[0].focus({preventScroll:true});
+});
+document.addEventListener('focusin', e => {
+  if (!menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+});
+matchMedia('(max-width:860px)').addEventListener('change', () => setMenu(false));
 document.addEventListener('click', e => {
   if (!toggle.contains(e.target)) setMenu(false);
 });
