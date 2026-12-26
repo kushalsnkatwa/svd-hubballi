@@ -11,18 +11,6 @@
 .aboutCopy a:hover svg{translate:3px -3px}
 
 /* Scale the truck and its SVG together so the mark stays on the side panel. */
-.delivery{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.49;border-radius:18px;background:var(--navy)}
-.highway{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:1983/793;transform-origin:73% 50%}
-.highway img:first-child{display:block;width:100%;height:100%}
-.highway img+img{position:absolute;left:50.4%;top:31.8%;width:17.5%;transform:perspective(36em) rotateY(-19deg) skewY(-6deg);opacity:.97}
-.delivery:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#04172d57 74%,#031328ef 100%);pointer-events:none}
-.route{position:absolute;z-index:1;bottom:0;left:0;right:0;display:flex;align-items:center;color:white;font-size:clamp(12px,1.02vw,17px);font-weight:750;gap:.78em;padding:4% 6% 5%;white-space:nowrap}
-.route span{display:flex;align-items:center;gap:.64em}
-.route span:before{content:"";width:.55em;height:.55em;background:var(--yellow);border-radius:50%;box-shadow:0 0 0 4px #ffbf1538}
-.route i{height:1px;flex:1;background:#ffffff61}
-.route i:before{content:"";display:block;background:var(--yellow);height:100%;transform-origin:left}
-.route:hover span{color:#ffdb7b}
-.route:focus-visible{outline:2px solid white;outline-offset:-5px}
 
 .catalogue{background:#f2f5f9}
 .rangeHeading{display:flex;justify-content:space-between;align-items:center;gap:24px}
@@ -51,15 +39,12 @@
 @media(max-width:980px){
  .about{gap:4%}
  .aboutCopy p{font-size:15px}
- .route{font-size:11px}
  .rangeHeading p{max-width:21em}
 }
 @media(max-width:860px){
  .about{grid-template-columns:1fr;gap:28px}
  .aboutCopy h2{font-size:clamp(30px,8.9vw,50px);margin-bottom:18px}
  .aboutCopy p{max-width:42em;font-size:16px}
- .delivery{aspect-ratio:1.88}
- .route{font-size:14px;padding:4% 6%}
  .rangeHeading{display:block}
  .rangeHeading p{max-width:35em;margin-top:12px;text-wrap:pretty}
  .productCopy{font-size:21px;padding:19px}
@@ -71,9 +56,6 @@
  .aboutCopy .kicker{margin-bottom:13px;font-size:11px;gap:9px}
  .aboutCopy p{font-size:15px;margin-bottom:12px}
  .aboutCopy a{font-size:15px;min-height:44px}
- .delivery{aspect-ratio:1.56;border-radius:14px}
- .route{font-size:clamp(10px,3.06vw,14px);gap:.64em;padding:5%;min-height:44px}
- .route span:before{box-shadow:0 0 0 3px #ffbf1533}
  .rangeHeading h2{font-size:clamp(24px,7.1vw,36px);gap:10px}
  .rangeHeading p{font-size:15px;line-height:1.55}
  .grid{grid-template-columns:1fr;gap:15px;margin-top:24px}
@@ -90,9 +72,6 @@
 /* One short entrance per item, with independent timing on phones. */
 @media(prefers-reduced-motion:no-preference){
  [data-reveal].entered{animation:rise .56s var(--delay,0s) cubic-bezier(.2,.65,.28,1) backwards}
- .delivery.entered .highway{animation:pullBack 1.35s cubic-bezier(.21,.65,.25,1) backwards}
- .delivery.entered .route i:before{animation:drawRoute .52s .34s ease-in-out backwards}
- .delivery.entered .route i:nth-of-type(2):before{animation-delay:.86s}
  .product.entered .art{animation:unpack .8s var(--delay,0s) cubic-bezier(.18,.7,.26,1) backwards}
  body:has(.stage.paused) .entered,body:has(.stage.paused) .entered *,body:has(.stage.paused) .entered *:before{animation:none}
 }
@@ -101,6 +80,4 @@
  .product:nth-child(3){--delay:.16s}
 }
 @keyframes rise{from{opacity:.08;transform:translateY(16px)}}
-@keyframes pullBack{from{transform:scale(1.055)}}
-@keyframes drawRoute{from{transform:scaleX(0)}}
 @keyframes unpack{from{transform:translateY(10px) scale(.95)}}

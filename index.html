@@ -14,6 +14,8 @@
   <script defer src="main.js?v=2"></script>
   <script defer src="story.js?v=2"></script>
   <link rel="stylesheet" href="light.css">
+  <link rel="stylesheet" href="freight.css">
+  <script defer src="freight.js"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -79,7 +81,7 @@
               </article>
             </div>
             <div class="actions">
-              <a class="btn gold" href="#products">Explore products <svg><use href="#arrow"/></svg></a>
+              <a class="btn gold" href="#products">Explore products <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
               <a class="storyLink" href="#journey">About SVD <svg class="down"><use href="#arrow"/></svg></a>
             </div>
           </div>
@@ -101,18 +103,38 @@
       <div class="aboutCopy" data-reveal>
         <div class="kicker"><span class="stripes"></span>About SVD</div>
         <h2 id="name">Sri Venkateshwara<br>Distributors</h2>
+      </div>
+      <div class="aboutCopy" data-reveal>
         <p>From our base in Hubballi, we supply lubricants, spare parts and tyres to automotive businesses across North Karnataka.</p>
         <p>For wholesale orders, tell us what you need, how much and where. We’ll check stock, pricing and delivery options for your town.</p>
         <a href="#contact">Contact our team <svg class="ne"><use href="#arrow"/></svg></a>
       </div>
-      <div class="delivery" data-reveal>
-        <div class="highway" aria-hidden="true">
-          <img src="assets/highway-svd.webp" alt="" width="1983" height="793" loading="lazy">
-          <img src="assets/svd.svg" alt="">
+    </section>
+    <section class="freight" aria-labelledby="reach">
+      <div class="depot">
+        <div class="wrap loading">
+          <div class="dispatch">
+            <div class="kicker"><span class="stripes"></span>Our distribution network</div>
+            <h2 id="reach">From Hubballi.<br>Across North Karnataka.</h2>
+            <div class="stops" aria-label="Distribution route">
+              <button type="button" aria-current="step">Hubballi</button><i></i>
+              <button type="button">Dharwad</button><i></i>
+              <button type="button">Other districts</button>
+            </div>
+          </div>
+          <div class="road" aria-hidden="true">
+            <div class="lines"></div>
+            <div class="vehicle">
+              <img src="assets/svd-navy.svg" alt="">
+              <div class="bed"><div class="goods"></div></div>
+            </div>
+          </div>
+          <div class="manifest">
+            <button type="button" aria-label="Previous load"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+            <div aria-live="polite"><small>Load 01 / 03</small><strong>Shell lubricants</strong></div>
+            <button type="button" aria-label="Next load"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+          </div>
         </div>
-        <a class="route" href="#coverage" aria-label="Check coverage in Hubballi, Dharwad and nearby districts">
-          <span>Hubballi</span><i></i><span>Dharwad</span><i></i><span>Nearby districts</span>
-        </a>
       </div>
     </section>
     <section id="products" class="catalogue block" aria-labelledby="range">
@@ -125,19 +147,19 @@
           <button class="product shell" data-index="0" aria-haspopup="dialog" data-reveal>
             <span class="display"><span class="art"></span></span>
             <span class="productCopy"><span>Shell <span>Lubricants</span></span>
-              <span class="guide">Enquiry details <svg><use href="#arrow"/></svg></span>
+              <span class="guide">Enquiry details <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
             </span>
           </button>
           <button class="product heroParts" data-index="1" aria-haspopup="dialog" data-reveal>
             <span class="display"><span class="art"></span></span>
             <span class="productCopy"><span>Hero <span>Spare Parts</span></span>
-              <span class="guide">Enquiry details <svg><use href="#arrow"/></svg></span>
+              <span class="guide">Enquiry details <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
             </span>
           </button>
           <button class="product ceat" data-index="2" aria-haspopup="dialog" data-reveal>
             <span class="display"><span class="art"></span></span>
             <span class="productCopy"><span>CEAT <span>Tyres</span></span>
-              <span class="guide">Enquiry details <svg><use href="#arrow"/></svg></span>
+              <span class="guide">Enquiry details <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
             </span>
           </button>
         </div>
@@ -170,4 +192,3 @@
   </dialog>
 </body>
 </html>
-
